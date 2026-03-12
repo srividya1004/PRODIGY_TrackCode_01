@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Noir Bites – Fine Dining</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    /* ───── CSS VARIABLES (color palette) ───── */
+    :root {
+      --bg: #0a0a0f;
+      --surface: #13131e;
+      --purple: #7c3aed;
+      --purple-light: #a855f7;
+      --gold: #f59e0b;
+      --white: #f1f0ff;
+      --muted: #6b6b8a;
+      --nav-scrolled-bg: rgba(13,13,25,0.95);
+    }
+
+    /* ───── RESET ───── */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: 'Jost', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ══════════════════════════════════════
+       NAVBAR
+    ══════════════════════════════════════ */
+    nav {
+      position: fixed;           /* stays at top always */
+      top: 0; left: 0; right: 0;
+      z-index: 999;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.4rem 5%;
+      transition: background 0.4s ease, padding 0.4s ease, box-shadow 0.4s ease;
+      /* default: transparent */
+      background: transparent;
+    }
+
+    /* Class added by JavaScript when user scrolls */
+    nav.scrolled {
+      background: var(--nav-scrolled-bg);
+      padding: 0.9rem 5%;
+      box-shadow: 0 4px 30px rgba(124,58,237,0.2);
+      backdrop-filter: blur(12px);
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: var(--gold);
+      letter-spacing: 1px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--white);
+      font-size: 0.95rem;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      padding: 6px 0;
+      position: relative;
+      transition: color 0.3s ease;  /* smooth color change on hover */
+    }
+
+    /* underline animation on hover */
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 0; height: 2px;
+      background: var(--gold);
+      transition: width 0.3s ease;
+    }
+
+    /* HOVER EFFECT: color changes + underline grows */
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      background: var(--purple);
+      color: var(--white) !important;
+      padding: 0.5rem 1.3rem !important;
+      border-radius: 30px;
+      transition: background 0.3s ease, transform 0.2s ease !important;
+    }
+    .nav-cta:hover {
+      background: var(--purple-light) !important;
+      transform: scale(1.05);
+      color: var(--white) !important;
+    }
+    .nav-cta::after { display: none !important; }
+
+    /* ══════════════════════════════════════
+       HERO SECTION
+    ══════════════════════════════════════ */
+    #home {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0 5%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* background gradient blob */
+    #home::before {
+      content: '';
+      position: absolute;
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(124,58,237,0.25) 0%, transparent 70%);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(124,58,237,0.2);
+      border: 1px solid var(--purple);
+      color: var(--purple-light);
+      font-size: 0.8rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 6px 18px;
+      border-radius: 30px;
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.8s ease both;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 8vw, 6.5rem);
+      font-weight: 900;
+      line-height: 1.05;
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.9s ease 0.15s both;
+    }
+
+    .hero-title span { color: var(--gold); }
+
+    .hero-sub {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 520px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.7;
+      animation: fadeUp 1s ease 0.3s both;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      animation: fadeUp 1s ease 0.45s both;
+    }
+
+    .btn-primary {
+      background: var(--purple);
+      color: var(--white);
+      padding: 0.85rem 2rem;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: background 0.3s, transform 0.2s;
+    }
+    .btn-primary:hover { background: var(--purple-light); transform: translateY(-2px); }
+
+    .btn-outline {
+      border: 1px solid var(--muted);
+      color: var(--white);
+      padding: 0.85rem 2rem;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: border-color 0.3s, transform 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+
+    /* ══════════════════════════════════════
+       SECTION SHARED STYLES
+    ══════════════════════════════════════ */
+    section { padding: 6rem 5%; }
+
+    .section-label {
+      font-size: 0.75rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--purple-light);
+      margin-bottom: 0.8rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .section-title span { color: var(--gold); }
+
+    /* ══════════════════════════════════════
+       ABOUT SECTION
+    ══════════════════════════════════════ */
+    #about {
+      background: var(--surface);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .about-img {
+      width: 100%;
+      height: 420px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #1e1030, #2d1060);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 6rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .about-img::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      border: 1px solid rgba(124,58,237,0.3);
+    }
+
+    .about-text p {
+      color: var(--muted);
+      line-height: 1.9;
+      margin-bottom: 1.2rem;
+    }
+
+    .stats {
+      display: flex;
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .stat h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: var(--gold);
+    }
+    .stat p { font-size: 0.85rem; color: var(--muted); }
+
+    /* ══════════════════════════════════════
+       MENU / SERVICES SECTION
+    ══════════════════════════════════════ */
+    #services { text-align: center; }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid rgba(124,58,237,0.15);
+      border-radius: 16px;
+      padding: 2rem;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+      text-align: left;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: var(--purple);
+      box-shadow: 0 12px 40px rgba(124,58,237,0.2);
+    }
+
+    .card-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+    .card h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; margin-bottom: 0.6rem; }
+    .card p { color: var(--muted); font-size: 0.9rem; line-height: 1.7; }
+    .card-price {
+      display: inline-block;
+      margin-top: 1rem;
+      color: var(--gold);
+      font-weight: 500;
+      font-size: 1.1rem;
+    }
+
+    /* ══════════════════════════════════════
+       CONTACT SECTION
+    ══════════════════════════════════════ */
+    #contact {
+      background: var(--surface);
+      text-align: center;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .contact-card {
+      background: var(--bg);
+      border-radius: 16px;
+      padding: 2rem;
+      border: 1px solid rgba(124,58,237,0.15);
+    }
+
+    .contact-card .icon { font-size: 2rem; margin-bottom: 1rem; }
+    .contact-card h4 { margin-bottom: 0.5rem; font-size: 1rem; }
+    .contact-card p { color: var(--muted); font-size: 0.9rem; }
+
+    /* ══════════════════════════════════════
+       FOOTER
+    ══════════════════════════════════════ */
+    footer {
+      text-align: center;
+      padding: 2rem 5%;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    footer span { color: var(--gold); }
+
+    /* ══════════════════════════════════════
+       ANIMATIONS
+    ══════════════════════════════════════ */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ══════════════════════════════════════
+       RESPONSIVE (mobile)
+    ══════════════════════════════════════ */
+    @media (max-width: 768px) {
+      #about { grid-template-columns: 1fr; }
+      .about-img { height: 260px; }
+      .nav-links { gap: 1.2rem; }
+      .stats { gap: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══ NAVBAR ══ -->
+  <nav id="navbar">
+    <div class="logo">🍷 Noir Bites</div>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#story">Our Story</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Menu</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#contact" class="nav-cta">Reserve</a></li>
+    </ul>
+  </nav>
+
+  <!-- ══ HERO ══ -->
+  <section id="home">
+    <div>
+      <h1 class="hero-title">Where Every Bite<br>Tells a <span>Story</span></h1>
+      <p class="hero-sub">An intimate dark-dining experience blending bold flavors, artistic plating, and an atmosphere that awakens all your senses.</p>
+      <div class="hero-btns">
+        <a href="#services" class="btn-primary">Explore Menu</a>
+        <a href="#story" class="btn-outline">Our Story</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ OUR STORY ══ -->
+  <section id="story">
+    <div style="max-width:800px; margin:0 auto; text-align:center;">
+      <p class="section-label">Our Story</p>
+      <h2 class="section-title">How <span>Noir Bites</span> Began</h2>
+      <p style="color:var(--muted); line-height:1.9; margin-bottom:1.2rem;">It all started in a small kitchen in Bangalore, where our founder Chef Arjun spent years perfecting recipes passed down through generations — blending the warmth of Indian spices with the elegance of European culinary techniques.</p>
+      <p style="color:var(--muted); line-height:1.9; margin-bottom:1.2rem;">In 2018, that dream became Noir Bites — a place where dim candlelight, bold flavours, and heartfelt hospitality come together. Every dish on our menu carries a piece of that story, crafted with care, served with love.</p>
+      <p style="color:var(--muted); line-height:1.9;">We believe that the best meals are shared ones. Whether it's a quiet dinner for two or a celebration with friends, we make every visit unforgettable.</p>
+    </div>
+  </section>
+
+  <!-- ══ ABOUT ══ -->
+  <section id="about">
+    <div class="about-img">
+      <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80" alt="Restaurant dining" style="width:100%; height:100%; object-fit:cover; border-radius:16px;"/>
+    </div>
+    <div class="about-text">
+      <p class="section-label">About Us</p>
+      <h2 class="section-title">Crafted with <span>Passion</span></h2>
+      <p>Noir Bites was founded in 2018 with one simple belief — food should be an experience, not just a meal. Our chefs bring together global techniques and local ingredients to create dishes that are as beautiful as they are delicious.</p>
+      <p>Every plate is a canvas. Every visit is a memory. We welcome you to our world of refined, soulful cooking.</p>
+      <div class="stats">
+        <div class="stat"><h3>12+</h3><p>Signature Dishes</p></div>
+        <div class="stat"><h3>8K+</h3><p>Happy Guests</p></div>
+        <div class="stat"><h3>5★</h3><p>Avg Rating</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ MENU ══ -->
+  <section id="services">
+    <p class="section-label">Our Menu</p>
+    <h2 class="section-title">Chef's <span>Specials</span></h2>
+    <div class="cards">
+      <div class="card">
+        <div class="card-icon">🥩</div>
+        <h3>Truffle Wagyu</h3>
+        <p>Slow-cooked A5 Wagyu with black truffle butter, roasted garlic mash, and red wine reduction.</p>
+        <span class="card-price">₹2,499</span>
+      </div>
+      <div class="card">
+        <div class="card-icon">🦞</div>
+        <h3>Lobster Bisque</h3>
+        <p>Velvety Atlantic lobster bisque with saffron cream, chives, and toasted brioche croutons.</p>
+        <span class="card-price">₹1,299</span>
+      </div>
+      <div class="card">
+        <div class="card-icon">🍄</div>
+        <h3>Forest Risotto</h3>
+        <p>Wild mushroom and porcini risotto with aged parmesan, fresh thyme, and truffle oil.</p>
+        <span class="card-price">₹999</span>
+      </div>
+      <div class="card">
+        <div class="card-icon">🍫</div>
+        <h3>Dark Lava Cake</h3>
+        <p>Warm 72% dark chocolate fondant with vanilla bean ice cream and gold leaf garnish.</p>
+        <span class="card-price">₹599</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ CONTACT ══ -->
+  <section id="contact">
+    <p class="section-label">Get In Touch</p>
+    <h2 class="section-title">Visit or <span>Reserve</span></h2>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div class="icon">📍</div>
+        <h4>Location</h4>
+        <p>12 Midnight Lane, Koramangala, Bangalore – 560034</p>
+      </div>
+      <div class="contact-card">
+        <div class="icon">🕐</div>
+        <h4>Hours</h4>
+        <p>Tue – Sun: 6:00 PM – 11:30 PM<br>Monday: Closed</p>
+      </div>
+      <div class="contact-card">
+        <div class="icon">📞</div>
+        <h4>Reservations</h4>
+        <p>+91 98765 43210<br>hello@noirbites.in</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ FOOTER ══ -->
+  <footer>
+    <p>© 2026 <span>Noir Bites</span>. All rights reserved.</p>
+  </footer>
+
+  <!-- ══ JAVASCRIPT ══ -->
+  <script>
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', function() {
+      if (window.scrollY > 60) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+  </script>-e 
+</body>
+</html>
